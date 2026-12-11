@@ -8,7 +8,7 @@ If you have encountered an issue or would like a feature to be added, please cre
 
 ## Code Contributions
 
-Before making any changes or building the project locally, install [NodeJS 16.17.1](https://nodejs.org/) and [yarn 3.4.1](https://yarnpkg.com/getting-started/install) or newer.
+Before making any changes or building the project locally, install [NodeJS 24.22.0](https://nodejs.org/) and [npm 12.2.1](https://www.npmjs.com/) or newer.
 
 1. For this repository
 2. Clone the forked copy of the project

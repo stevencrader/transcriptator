@@ -7,7 +7,6 @@
 <br>
 
 [![npm](https://img.shields.io/npm/v/transcriptator)](https://www.npmjs.com/package/transcriptator)
-[![npm](https://img.shields.io/npm/v/transcriptator?label=yarn)](https://yarnpkg.com/package?name=transcriptator)
 [![install size](https://packagephobia.com/badge?p=transcriptator)](https://packagephobia.com/result?p=transcriptator)
 ![License](https://img.shields.io/badge/License-MIT-blue.svg)
 [![Number of Contributors](https://img.shields.io/github/contributors/stevencrader/transcriptator?style=flat&label=Contributors)](https://github.com/stevencrader/transcriptator/graphs/contributors)
@@ -27,18 +26,12 @@ Originally designed to help users of the [Podcast Namespace](https://github.com/
 
 ## Installation
 
-This is a Node.js module available through npm or yarn.
+This is a Node.js module available through npm.
 
 ### Using npm:
 
 ```bash
 npm install transcriptator
-```
-
-### Using yarn:
-
-```bash
-yarn add transcriptator
 ```
 
 ### Using CDN:
@@ -91,33 +84,33 @@ To restore options to their default value, call `Options.restoreDefaultSettings`
 
 The `IOptions` interface used by `Options` defines options for combining and formatting parsed segments.
 
--   `combineEqualTimes`: boolean
-    -   Combine segments if the `Segment.startTime`, `Segment.endTime`, and `Segment.speaker` match between the current and prior segments
-    -   Can be used with `combineSegments`. The `combineEqualTimes` rule is applied first.
-    -   Can be used with `speakerChange`. The `speakerChange` rule is applied last.
-    -   Cannot be used with `combineSpeaker`
-    -   Default: false
--   `combineEqualTimesSeparator`: string
-    -   Character to use when `combineEqualTimes` is true.
-    -   Default: `\n`
--   `combineSegments`: boolean
-    -   Combine segments where speaker is the same and concatenated `body` fits in the `combineSegmentsLength`
-    -   Can be used with `combineEqualTimes`. The `combineSegments` rule is applied first.
-    -   Can be used with `speakerChange`. The `speakerChange` rule is applied last.
-    -   Cannot be used with `combineSpeaker`
-    -   Default: false
--   `combineSegmentsLength`: number
-    -   Max length of body text to use when `combineSegments` is true
-    -   Default: See `DEFAULT_COMBINE_SEGMENTS_LENGTH`
--   `combineSpeaker`: boolean
-    -   Combine consecutive segments from the same speaker.
-    -   Note: If this is enabled, `combineEqualTimes` and `combineSegments` will not be applied.
-    -   Warning: if the transcript does not contain speaker information, resulting segment will contain entire transcript text.
-    -   Default: false
--   `speakerChange`: boolean
-    -   Only include `Segment.speaker` when speaker changes
-    -   May be used in combination with `combineSpeaker`, `combineEqualTimes`, or `combineSegments`
-    -   Default: false
+- `combineEqualTimes`: boolean
+    - Combine segments if the `Segment.startTime`, `Segment.endTime`, and `Segment.speaker` match between the current and prior segments
+    - Can be used with `combineSegments`. The `combineEqualTimes` rule is applied first.
+    - Can be used with `speakerChange`. The `speakerChange` rule is applied last.
+    - Cannot be used with `combineSpeaker`
+    - Default: false
+- `combineEqualTimesSeparator`: string
+    - Character to use when `combineEqualTimes` is true.
+    - Default: `\n`
+- `combineSegments`: boolean
+    - Combine segments where speaker is the same and concatenated `body` fits in the `combineSegmentsLength`
+    - Can be used with `combineEqualTimes`. The `combineSegments` rule is applied first.
+    - Can be used with `speakerChange`. The `speakerChange` rule is applied last.
+    - Cannot be used with `combineSpeaker`
+    - Default: false
+- `combineSegmentsLength`: number
+    - Max length of body text to use when `combineSegments` is true
+    - Default: See `DEFAULT_COMBINE_SEGMENTS_LENGTH`
+- `combineSpeaker`: boolean
+    - Combine consecutive segments from the same speaker.
+    - Note: If this is enabled, `combineEqualTimes` and `combineSegments` will not be applied.
+    - Warning: if the transcript does not contain speaker information, resulting segment will contain entire transcript text.
+    - Default: false
+- `speakerChange`: boolean
+    - Only include `Segment.speaker` when speaker changes
+    - May be used in combination with `combineSpeaker`, `combineEqualTimes`, or `combineSegments`
+    - Default: false
 
 ```javascript
 import { Options } from "transcriptator"
@@ -153,7 +146,7 @@ Attempts to find the speaker's name from the beginning of the first line of each
 
 References:
 
--   https://en.wikipedia.org/wiki/SubRip
+- https://en.wikipedia.org/wiki/SubRip
 
 ### HTML
 
@@ -299,35 +292,35 @@ Attempts to find the speaker's name from the beginning of the first line of each
 
 References:
 
--   https://www.w3.org/TR/webvtt1/
--   https://en.wikipedia.org/wiki/WebVTT
+- https://www.w3.org/TR/webvtt1/
+- https://en.wikipedia.org/wiki/WebVTT
 
 ## Test Transcripts
 
 Transcripts used for testing are excerpts from the following shows.
 
--   [Podcasting 2.0](https://podcastindex.org/podcast/920666)
-    -   podcasting_20_episode_124.srt (from Episode 124)
--   [Buzzcast](https://buzzcast.buzzsprout.com/231452/9092843)
-    -   buzzcast.html
-    -   buzzcast.srt
-    -   buzzcast.json
--   [How to Start a Podcast](https://feeds.buzzsprout.com/1/2562823/)
-    -   how_to_start_a_podcast.json
-    -   how_to_start_a_podcast.html
--   [Podnews Daily (2024-01-25)](https://podnews.net/update/nz-podcast-summit-2024)
-    -   podnews_daily_2024-01-25.vtt
--   [Podnews Weekly Review (2023-03-17)](https://feeds.buzzsprout.com/1538779/12458004/)
-    -   podnews_weekly_review_2023-03-17.html
--   [Podnews Weekly Review (2023-05-05)](https://feeds.buzzsprout.com/1538779/12782529/)
-    -   podnews_weekly_review_2023-05-05.json
--   [Podnews Weekly Review (2024-01-19)](https://feeds.buzzsprout.com/1538779/14338472/)
-    -   podnews_weekly_review_2024-01-19.vtt
--   [subtitle.js](https://github.com/gsantiago/subtitle.js)
-    -   LaLaLand.vtt
-    -   LaLaLand.json
--   [KDE Express](https://kdeexpress.gitlab.io/posts/kdeexpress/16-kde-express/)
-    -   kde_express-16_kde_en_telegram.vtt
+- [Podcasting 2.0](https://podcastindex.org/podcast/920666)
+    - podcasting_20_episode_124.srt (from Episode 124)
+- [Buzzcast](https://buzzcast.buzzsprout.com/231452/9092843)
+    - buzzcast.html
+    - buzzcast.srt
+    - buzzcast.json
+- [How to Start a Podcast](https://feeds.buzzsprout.com/1/2562823/)
+    - how_to_start_a_podcast.json
+    - how_to_start_a_podcast.html
+- [Podnews Daily (2024-01-25)](https://podnews.net/update/nz-podcast-summit-2024)
+    - podnews_daily_2024-01-25.vtt
+- [Podnews Weekly Review (2023-03-17)](https://feeds.buzzsprout.com/1538779/12458004/)
+    - podnews_weekly_review_2023-03-17.html
+- [Podnews Weekly Review (2023-05-05)](https://feeds.buzzsprout.com/1538779/12782529/)
+    - podnews_weekly_review_2023-05-05.json
+- [Podnews Weekly Review (2024-01-19)](https://feeds.buzzsprout.com/1538779/14338472/)
+    - podnews_weekly_review_2024-01-19.vtt
+- [subtitle.js](https://github.com/gsantiago/subtitle.js)
+    - LaLaLand.vtt
+    - LaLaLand.json
+- [KDE Express](https://kdeexpress.gitlab.io/posts/kdeexpress/16-kde-express/)
+    - kde_express-16_kde_en_telegram.vtt
 
 ## Contributing
 

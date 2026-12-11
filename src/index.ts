@@ -4,9 +4,12 @@ import { isSRT, parseSRT } from "./formats/srt"
 import { isVTT, parseVTT } from "./formats/vtt"
 import { Segment, TranscriptFormat } from "./types"
 
-export { Segment, TranscriptFormat } from "./types"
-export { TimestampFormatter, FormatterCallback } from "./timestamp"
-export { Options, IOptions } from "./options"
+export type { Segment } from "./types"
+export { TranscriptFormat } from "./types"
+export { TimestampFormatter } from "./timestamp"
+export type { FormatterCallback } from "./timestamp"
+export { Options } from "./options"
+export type { IOptions } from "./options"
 
 /**
  * Determines the format of transcript by inspecting the data
@@ -43,11 +46,11 @@ export const determineFormat = (data: string): TranscriptFormat => {
  * @returns An Array of Segment objects from the parsed data
  * @throws {TypeError} When `transcriptFormat` is unknown
  */
-export const convertFile = (data: string, transcriptFormat: TranscriptFormat = undefined): Array<Segment> => {
+export const convertFile = (data: string, transcriptFormat?: TranscriptFormat): Array<Segment> => {
     const format = transcriptFormat ?? determineFormat(data)
 
     const normalizedData = data.trimStart()
-    let outSegments: Array<Segment> = []
+    let outSegments: Array<Segment>
     switch (format) {
         case TranscriptFormat.HTML:
             outSegments = parseHTML(normalizedData)

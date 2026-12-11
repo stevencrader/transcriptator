@@ -185,7 +185,6 @@ export const parseHTML = (data: string): Array<Segment> => {
         const htmlElement = htmlElements[0]
         const bodyElements = htmlElement.getElementsByTagName("body")
         if (bodyElements.length > 0) {
-            // eslint-disable-next-line prefer-destructuring
             root = bodyElements[0]
         } else {
             root = htmlElement
