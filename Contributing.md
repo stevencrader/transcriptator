@@ -28,3 +28,9 @@ Before making any changes or building the project locally, install [NodeJS 24.22
         - Run the `test` script and resolve any failing tests.
             - If new features added, write new tests to cover the changes.
             - To get a coverage report run the `test:coverage` script
+
+## Publishing Releases
+
+Pushing a version tag in the form `v<version>` (for example, `v1.1.5`) runs the publish workflow. The tag must match the version in `package.json`; the workflow installs dependencies, runs tests, builds the package, and publishes it to npm. Yarn installs the package from the same npm registry, so no separate Yarn publishing credentials are needed.
+
+Before publishing, add an `NPM_TOKEN` Actions secret in the repository settings. The token must have permission to publish the `transcriptator` package.

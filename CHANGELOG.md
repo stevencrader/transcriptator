@@ -3,6 +3,7 @@
 - Switch package management from Yarn to npm
 - Update dependencies, Node 24.22.0, npm 12.2.1
 - Migrate ESLint configuration to flat config
+- Replace `node-html-parser` with `parse5`, removing the vulnerable CSS selector dependencies
 
 # transcriptator 1.1.4
 

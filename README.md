@@ -26,12 +26,18 @@ Originally designed to help users of the [Podcast Namespace](https://github.com/
 
 ## Installation
 
-This is a Node.js module available through npm.
+This is a Node.js module published to the npm registry. Yarn uses the npm registry by default, so releases are available through both npm and Yarn.
 
 ### Using npm:
 
 ```bash
 npm install transcriptator
+```
+
+### Using Yarn:
+
+```bash
+yarn add transcriptator
 ```
 
 ### Using CDN:
