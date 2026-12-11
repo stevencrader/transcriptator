@@ -3,6 +3,12 @@ name: Publish
 on:
     release:
         types: [published]
+    workflow_dispatch:
+        inputs:
+            release_tag:
+                description: Git tag to stage for publishing
+                required: true
+                type: string
 
 permissions:
     contents: read
@@ -16,6 +22,8 @@ jobs:
 
         steps:
             - uses: actions/checkout@v7
+              with:
+                  ref: ${{ inputs.release_tag || github.event.release.tag_name }}
 
             - name: Set Node.js from .nvmrc
               uses: actions/setup-node@v7
@@ -25,10 +33,12 @@ jobs:
 
             - name: Validate release tag and select npm dist-tag
               id: release
+              env:
+                  RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
               run: |
                   version=$(node -p "require('./package.json').version")
-                  if [ "$GITHUB_REF_NAME" != "v$version" ]; then
-                      echo "Tag $GITHUB_REF_NAME does not match package version $version"
+                  if [ "$RELEASE_TAG" != "v$version" ]; then
+                      echo "Tag $RELEASE_TAG does not match package version $version"
                       exit 1
                   fi
                   if [[ "$version" == *-* ]]; then
@@ -46,6 +56,6 @@ jobs:
             - name: Build package
               run: npm run build
 
-            - name: Publish to npm
+            - name: Stage package on npm
               working-directory: dist
-              run: npm publish --access public --provenance --tag "${{ steps.release.outputs.npm-tag }}"
+              run: npm stage publish --access public --provenance --tag "${{ steps.release.outputs.npm-tag }}"
