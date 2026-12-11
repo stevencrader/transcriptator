@@ -1,4 +1,4 @@
-# Unreleased
+# transcriptator 1.1.5
 
 - Switch package management from Yarn to npm
 - Update dependencies, Node 24.22.0, npm 12.2.1
