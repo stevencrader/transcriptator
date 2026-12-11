@@ -33,4 +33,4 @@ Before making any changes or building the project locally, install [NodeJS 24.22
 
 Pushing a version tag in the form `v<version>` (for example, `v1.1.5`) runs the publish workflow. The tag must match the version in `package.json`; the workflow installs dependencies, runs tests, builds the package, and publishes it to npm. Yarn installs the package from the same npm registry, so no separate Yarn publishing credentials are needed.
 
-Before publishing, add an `NPM_TOKEN` Actions secret in the repository settings. The token must have permission to publish the `transcriptator` package.
+Before publishing, configure GitHub Actions trusted publishing for the `transcriptator` package on npmjs.com. Use the `stevencrader/transcriptator` repository and `.github/workflows/publish.yml` workflow; no npm token or Actions secret is required.
