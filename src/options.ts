@@ -5,7 +5,7 @@ import { DEFAULT_COMBINE_SEGMENTS_LENGTH } from "./types"
  * @param name name of option to check value for
  * @param expectedType expected type off the value for the option
  * @param value value to check
- * @throws TypeError When value is invalid type for option
+ * @throws {TypeError} When value is invalid type for option
  */
 const verifyType = (name: string, expectedType: string, value: unknown): void => {
     if (typeof value !== expectedType) {
@@ -133,7 +133,6 @@ export class OptionsManager implements IOptions {
         if (!OptionsManager._instance) {
             OptionsManager._instance = this
         }
-        // eslint-disable-next-line no-constructor-return
         return OptionsManager._instance
     }
 

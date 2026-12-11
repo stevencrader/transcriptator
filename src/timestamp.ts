@@ -73,7 +73,6 @@ export class TimestampFormatterManager {
         if (!TimestampFormatterManager._instance) {
             TimestampFormatterManager._instance = this
         }
-        // eslint-disable-next-line no-constructor-return
         return TimestampFormatterManager._instance
     }
 

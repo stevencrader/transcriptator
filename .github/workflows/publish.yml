@@ -1,0 +1,51 @@
+name: Publish
+
+on:
+    release:
+        types: [published]
+
+permissions:
+    contents: read
+
+jobs:
+    publish:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            id-token: write
+
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Set Node.js from .nvmrc
+              uses: actions/setup-node@v7
+              with:
+                  node-version-file: ".nvmrc"
+                  registry-url: "https://registry.npmjs.org"
+
+            - name: Validate release tag and select npm dist-tag
+              id: release
+              run: |
+                  version=$(node -p "require('./package.json').version")
+                  if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+                      echo "Tag $GITHUB_REF_NAME does not match package version $version"
+                      exit 1
+                  fi
+                  if [[ "$version" == *-* ]]; then
+                      echo "npm-tag=beta" >> "$GITHUB_OUTPUT"
+                  else
+                      echo "npm-tag=latest" >> "$GITHUB_OUTPUT"
+                  fi
+
+            - name: Install project dependencies
+              run: npm ci
+
+            - name: Run tests
+              run: npm test
+
+            - name: Build package
+              run: npm run build
+
+            - name: Publish to npm
+              working-directory: dist
+              run: npm publish --access public --provenance --tag "${{ steps.release.outputs.npm-tag }}"

@@ -1,13 +1,16 @@
 {
     "compilerOptions": {
-        "module": "commonjs",
+        "module": "node16",
         "declaration": true,
         "esModuleInterop": true,
+        "isolatedModules": true,
+        "strict": false,
         "target": "es2020",
-        "moduleResolution": "node",
+        "moduleResolution": "node16",
+        "rootDir": "src",
         "sourceMap": true,
-        "outDir": "dist",
+        "outDir": "dist"
     },
     "include": ["src"],
-    "lib": ["es2020"],
+    "lib": ["es2020"]
 }

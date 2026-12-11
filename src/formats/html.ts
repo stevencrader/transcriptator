@@ -1,4 +1,4 @@
-import { HTMLElement, parse } from "node-html-parser"
+import { DefaultTreeAdapterTypes, parse, serialize } from "parse5"
 
 import { addSegment } from "../segments"
 import { parseTimestamp, TimestampFormatter } from "../timestamp"
@@ -46,7 +46,7 @@ export const isHTML = (data: string): boolean => {
  * @returns Updated HTML Segment part and segment data for next segment (if fields encountered)
  */
 const updateSegmentPartFromElement = (
-    element: HTMLElement,
+    element: DefaultTreeAdapterTypes.Element,
     segmentPart: HTMLSegmentPart,
 ): {
     current: HTMLSegmentPart
@@ -59,23 +59,23 @@ const updateSegmentPartFromElement = (
         text: "",
     }
 
-    if (element.tagName === "CITE") {
+    if (element.tagName.toUpperCase() === "CITE") {
         if (currentSegmentPart.cite === "") {
-            currentSegmentPart.cite = element.innerHTML
+            currentSegmentPart.cite = serialize(element)
         } else {
-            nextSegmentPart.cite = element.innerHTML
+            nextSegmentPart.cite = serialize(element)
         }
-    } else if (element.tagName === "TIME") {
+    } else if (element.tagName.toUpperCase() === "TIME") {
         if (currentSegmentPart.time === "") {
-            currentSegmentPart.time = element.innerHTML
+            currentSegmentPart.time = serialize(element)
         } else {
-            nextSegmentPart.time = element.innerHTML
+            nextSegmentPart.time = serialize(element)
         }
-    } else if (element.tagName === "P") {
+    } else if (element.tagName.toUpperCase() === "P") {
         if (currentSegmentPart.text === "") {
-            currentSegmentPart.text = element.innerHTML
+            currentSegmentPart.text = serialize(element)
         } else {
-            nextSegmentPart.text = element.innerHTML
+            nextSegmentPart.text = serialize(element)
         }
     }
     return { current: currentSegmentPart, next: nextSegmentPart }
@@ -106,7 +106,7 @@ const createSegmentFromSegmentPart = (segmentPart: HTMLSegmentPart, lastSpeaker:
  * @param elements HTML elements containing transcript data
  * @returns Segments created from HTML data
  */
-const getSegmentsFromHTMLElements = (elements: Array<HTMLElement>): Array<Segment> => {
+const getSegmentsFromHTMLElements = (elements: Array<DefaultTreeAdapterTypes.Node>): Array<Segment> => {
     let outSegments: Array<Segment> = []
     let lastSpeaker = ""
 
@@ -122,7 +122,17 @@ const getSegmentsFromHTMLElements = (elements: Array<HTMLElement>): Array<Segmen
     }
 
     elements.forEach((element, count) => {
-        const segmentParts = updateSegmentPartFromElement(element, segmentPart)
+        const segmentParts =
+            "tagName" in element
+                ? updateSegmentPartFromElement(element, segmentPart)
+                : {
+                      current: segmentPart,
+                      next: {
+                          cite: "",
+                          time: "",
+                          text: "",
+                      },
+                  }
         segmentPart = segmentParts.current
         nextSegmentPart = segmentParts.next
 
@@ -175,22 +185,14 @@ export const parseHTML = (data: string): Array<Segment> => {
         throw new TypeError(`Data is not valid HTML format`)
     }
 
-    const html = parse(data)
-
-    let root: HTMLElement
-    const htmlElements = html.getElementsByTagName("html")
-    if (htmlElements.length === 0) {
-        root = html
-    } else {
-        const htmlElement = htmlElements[0]
-        const bodyElements = htmlElement.getElementsByTagName("body")
-        if (bodyElements.length > 0) {
-            // eslint-disable-next-line prefer-destructuring
-            root = bodyElements[0]
-        } else {
-            root = htmlElement
-        }
+    const document = parse(data)
+    const htmlElement = document.childNodes.find((node) => "tagName" in node && node.tagName === "html")
+    if (!htmlElement || !("tagName" in htmlElement)) {
+        return []
     }
 
-    return getSegmentsFromHTMLElements(root.childNodes as Array<HTMLElement>)
+    const bodyElement = htmlElement.childNodes.find((node) => "tagName" in node && node.tagName === "body")
+    const root = bodyElement && "tagName" in bodyElement ? bodyElement : htmlElement
+
+    return getSegmentsFromHTMLElements(root.childNodes)
 }

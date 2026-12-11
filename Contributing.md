@@ -8,7 +8,7 @@ If you have encountered an issue or would like a feature to be added, please cre
 
 ## Code Contributions
 
-Before making any changes or building the project locally, install [NodeJS 16.17.1](https://nodejs.org/) and [yarn 3.4.1](https://yarnpkg.com/getting-started/install) or newer.
+Before making any changes or building the project locally, install [NodeJS 24.22.0](https://nodejs.org/) and [npm 12.2.1](https://www.npmjs.com/) or newer.
 
 1. For this repository
 2. Clone the forked copy of the project
@@ -28,3 +28,9 @@ Before making any changes or building the project locally, install [NodeJS 16.17
         - Run the `test` script and resolve any failing tests.
             - If new features added, write new tests to cover the changes.
             - To get a coverage report run the `test:coverage` script
+
+## Publishing Releases
+
+Publishing a GitHub Release runs the publish workflow. Its tag must match the version in `package.json` (for example, tag `v1.1.5` for version `1.1.5`); the workflow installs dependencies, runs tests, builds the package, and publishes it to npm. Prerelease versions (for example, `1.2.0-rc.0`) are published under the `beta` dist-tag; stable versions use `latest`. Yarn installs from the same npm registry, so no separate Yarn publishing credentials are needed.
+
+Before publishing, configure GitHub Actions trusted publishing for the `transcriptator` package on npmjs.com. Use owner `stevencrader`, repository `transcriptator`, and workflow filename `publish.yml`; no npm token or Actions secret is required.
